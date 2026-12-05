@@ -1,26 +1,477 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* General styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fff8fc;
+  color: #000000;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Navigation bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 60px;
+  background-color: #ffffff;
+}
+
+.navbar h2 {
+  color: #a64d79;
+  font-size: 26px;
+}
+
+.navbar div {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: #a64d79;
+}
+
+/* Homepage hero section */
+.hero {
+  text-align: center;
+  padding: 130px 20px;
+  background-color: #f8eaf2;
+  min-height: 500px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  color: #000000;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #000000;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.buttons button {
+  background-color: #b45b87;
+  color: #ffffff;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.buttons button:hover {
+  background-color: #8e3f68;
+}
+
+/* Mobile responsive design */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .navbar div {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 90px 20px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Dashboard */
+.dashboard {
+  padding: 45px 60px;
+}
+
+.welcome {
+  margin-bottom: 40px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #444444;
+}
+
+/* Meal cards */
+.dashboard h2 {
+  margin-bottom: 20px;
+}
+
+.meal-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.meal-card {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #efd6e3;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.meal-emoji {
+  font-size: 35px;
+}
+
+.meal-card h3 {
+  margin: 15px 0 8px;
+}
+
+.meal-card p {
+  margin-bottom: 10px;
+}
+
+.meal-card small {
+  color: #a64d79;
+}
+
+/* Nutrition section */
+.nutrition {
+  margin-top: 45px;
+}
+
+.nutrition-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.nutrition-container div {
+  background-color: #f8eaf2;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.nutrition-container h3 {
+  font-size: 27px;
+  color: #a64d79;
+  margin-bottom: 8px;
+}
+
+/* AI section */
+.ai-section {
+  background-color: #f8eaf2;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 15px;
+  margin-top: 45px;
+}
+
+.ai-section p {
+  margin: 15px 0 25px;
+}
+
+.ai-section button {
+  background-color: #b45b87;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Responsive design */
+@media (max-width: 800px) {
+  .dashboard {
+    padding: 30px 20px;
+  }
+
+  .meal-container,
+  .nutrition-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .meal-container,
+  .nutrition-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Recipes page */
+.recipes-page {
+  padding: 50px 60px;
+  text-align: center;
+}
+
+.recipes-page h1 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.recipes-page > p {
+  margin-bottom: 25px;
+}
+
+.recipe-search {
+  width: 70%;
+  max-width: 550px;
+  padding: 14px;
+  border: 1px solid #b45b87;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 35px;
+  color: black;
+}
+
+.recipe-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.recipe-card {
+  background: white;
+  border: 1px solid #efd6e3;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.recipe-card span {
+  font-size: 45px;
+}
+
+.recipe-card h3 {
+  margin: 15px 0;
+}
+
+.recipe-card p {
+  margin: 8px 0;
+  color: #333333;
+}
+
+@media (max-width: 700px) {
+  .recipes-page {
+    padding: 30px 20px;
+  }
+
+  .recipe-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recipe-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+  .recipe-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Weekly meal planner */
+.planner-page {
+  padding: 50px 60px;
+  text-align: center;
+}
+
+.planner-page h1 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.planner-page > p {
+  margin-bottom: 30px;
+}
+
+.planner-box {
+  background: #f8eaf2;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 550px;
+  margin: 0 auto 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.planner-box label {
+  font-weight: bold;
+}
+
+.planner-box input,
+.planner-box select {
+  padding: 13px;
+  border: 1px solid #b45b87;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  color: black;
+}
+
+.planner-page h2 {
+  margin-bottom: 25px;
+}
+
+.weekly-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.day-card {
+  background: white;
+  border: 1px solid #efd6e3;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.day-card h3 {
+  color: #a64d79;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 700px) {
+  .planner-page {
+    padding: 30px 20px;
+  }
+
+  .weekly-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* AI Assistant */
+.chat-page {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.chat-page h1 {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.chat-page > p {
+  margin-bottom: 25px;
+}
+
+.chat-box {
+  max-width: 750px;
+  height: 500px;
+  background: white;
+  border: 1px solid #efd6e3;
+  border-radius: 15px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.chat-message {
+  padding: 13px 17px;
+  border-radius: 12px;
+  max-width: 80%;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.chat-message.ai {
+  background: #f8eaf2;
+  align-self: flex-start;
+}
+
+.chat-message.user {
+  background: #b45b87;
+  color: white;
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  padding: 15px;
+  gap: 10px;
+  border-top: 1px solid #efd6e3;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #b45b87;
+  border-radius: 8px;
+  font-size: 15px;
+  color: black;
+  min-width: 0;
+}
+
+.chat-input button {
+  background: #b45b87;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+}
+
+.chat-input button:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 500px) {
+  .chat-box {
+    height: 550px;
+  }
+
+  .chat-input button {
+    padding: 12px;
+  }
 }
